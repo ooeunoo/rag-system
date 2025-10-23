@@ -15,7 +15,7 @@ class TokenChunker(BaseChunker):
             length_function=len
         )
 
-    def chunk(self, text: str, metadata: Dict[str, Any] = None) -> List[Dict[str, Any]]:
+    def chunk(self, text: str, metadata: Dict[str, Any]) -> List[Dict[str, Any]]:
         """
         텍스트를 청크로 분할
         """

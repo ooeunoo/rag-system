@@ -29,7 +29,7 @@ class TFIDFChunker(BaseChunker):
     def chunk(
         self,
         text: str,
-        metadata: Dict[str, Any] = None
+        metadata: Dict[str, Any]
     ) -> List[Dict[str, Any]]:
         # 1. 문장 분리
         sentences = nltk.sent_tokenize(text)
@@ -59,9 +59,9 @@ class TFIDFChunker(BaseChunker):
         for i in range(1, len(sentences)):
             # 이전 문장과 현재 문장의 유사도 체크
             similarity = cosine_similarity(
-                tfidf_matrix[i-1:i],
-                tfidf_matrix[i:i+1]
-            ) [0][0]
+                tfidf_matrix[i-1:i],  # type: ignore[index]
+                tfidf_matrix[i:i+1]   # type: ignore[index]
+            )[0][0]
 
             # 유사하고 크기 제한이 안넘을 경우 같은 청크
             would_exceed = current_size + len(sentences[i]) > self.chunk_size
